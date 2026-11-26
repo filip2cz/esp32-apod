@@ -13,6 +13,8 @@ Repozitář je záměrně malý: neobsahuje oddělené moduly, automatizační s
 ## Soubory
 
 - `esp32-apod.ino` – celý firmware: Wi-Fi, HTTP(S), parsování odpovědi, LittleFS, dekódování JPEG a vykreslení displeje.
+- `display_case.scad` – parametrický OpenSCAD model krabičky s čelním průhledem pro displej, bočním výřezem USB-C a samostatným zadním víkem.
+- `hardware/ILI9341.pdf` – dodaný datasheet řadiče ILI9341; neobsahuje mechanický výkres desky displeje.
 - `README.md` – stručný popis hardwaru a zapojení.
 - `LICENSE` – licence MIT.
 - `AGENTS.md` – tento orientační dokument pro agenty a přispěvatele.
@@ -36,6 +38,8 @@ README uvádí ESP32-WROOM-32D a displej LaskaKit 2,2" 240×320 s řadičem ILI9
 | LED | 3V3 |
 
 MOSI, SCK a MISO nejsou v kódu nastavovány samostatně; přebírají výchozí piny hardwarového SPI dané platformy ESP32. Při jiné desce nebo zapojení ověřte její výchozí SPI piny i napájecí požadavky displeje.
+
+OpenSCAD návrh předpokládá displejový modul 66 × 40 × 5 mm, čtyři montážní otvory s roztečí 61 × 35 mm a průměrem 3 mm, přední panel 55 × 40 mm a microSD slot na zadní straně podle podkladů/fyzického měření. ESP32 deska má 54 × 28 × 10 mm, rozteč montážních otvorů 47 × 23 mm s průměrem 3 mm a USB-C uprostřed krátké strany; konektor vyčnívá přibližně 2 mm od PCB. ESP32 se montuje kolmo za displej na vnitřní horní stěnu, s komponenty ke stěně a piny do vnitřku krabičky; USB-C vystupuje bočním výřezem vlevo. Rozměr 28 mm desky leží ve směru hloubky; vnitřní hloubka krabičky je 40 mm. Tělo má hloubku 42 mm a víko přidává 2 mm. Jeden ze čtyř šroubovacích sloupků víka je přesunut od levého horního rohu k horní hraně vpravo od ESP32, aby nepřekážel USB-C ani kolmé desce. Model je orientován čelní stranou v rovině XY a hloubkou v ose Z; `part` volí náhled sestavy (`assembly`) nebo samostatné díly (`body`, `lid`). Zadní víko se připevňuje šrouby M2.5. Lokální `hardware/ILI9341.pdf` je datasheet řadiče, nikoli mechanický výkres modulu.
 
 ## Knihovny a sestavení
 
@@ -104,4 +108,5 @@ Callback používaný `TJpg_Decoder` vykreslí dekódovaný blok přes `tft.draw
 - Při práci s TLS mějte na paměti, že oba klienti explicitně volají `setInsecure()`. Bezpečnější ověřování vyžaduje dodání a správu důvěryhodné CA/certifikátu.
 - Změny práce se soubory berou v úvahu, že LittleFS může být formátován při chybě inicializace a soubory mají pevné cesty `/apod.json` a `/apod.jpg`.
 - Nová závislost nebo build/test workflow by měla být zaznamenána v README a doplněna do odpovídající konfigurace projektu, pokud bude zavedena.
+- Změny OpenSCAD modelu krabičky aktualizujte také v README a v části souborů/hardwaru tohoto dokumentu; fyzickou kompatibilitu ověřte podle skutečné revize desky před tiskem.
 
